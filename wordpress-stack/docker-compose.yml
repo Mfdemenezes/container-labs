@@ -23,10 +23,10 @@ services:
 #MYSQL_USER e MYSQL_PASSWORD: cria um usuário com acesso ao banco definido.
 
     environment:
-      MYSQL_ROOT_PASSWORD: somewordpress
-      MYSQL_DATABASE: wordpress
-      MYSQL_USER: wordpress
-      MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set it in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wordpress}
+      MYSQL_USER: ${MYSQL_USER:-wordpress}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set it in .env}
 
 
 # Nome do serviço para o WordPress.
@@ -51,8 +51,8 @@ services:
 # WORDPRESS_DB_USER e WORDPRESS_DB_PASSWORD: mesmas credenciais criadas no container db.
     environment:
       WORDPRESS_DB_HOST: db:3306
-      WORDPRESS_DB_USER: wordpress
-      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:?set it in .env}
 
 # Define o volume nomeado db_data usado pelo MySQL.
 volumes:
